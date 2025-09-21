@@ -1,0 +1,34 @@
+/* 
+Muigua Waiss Wambugu
+J77-11352-2024
+Program to compute discount
+*/
+import java.util.Scanner;
+
+public class Discount {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+
+        double discount;
+        
+        // Prompt user to enter amount
+        System.out.print("Enter the amount purchased: ");
+        double amount = scanner.nextDouble();
+
+        if (amount > 5000) {
+            discount = amount * 0.10;   
+        } else if (amount >= 1000 && amount <= 5000) {
+            discount = amount * 0.05;   
+        } else {
+            discount = 0;              
+        }
+
+        double amountToPay = amount - discount;
+
+        System.out.println("Total amount: " + amount);
+        System.out.println("Discount: " + discount);
+        System.out.println("Amount to pay: " + amountToPay);
+
+        scanner.close();
+    }
+}

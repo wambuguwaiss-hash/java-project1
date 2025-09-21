@@ -1,0 +1,52 @@
+/*Muigua Waiss Wambugu
+J77-11352-2024
+Library fine Calculations*/
+
+import java.util.Scanner;
+
+public class LibraryFineCalculation {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);  
+
+        // Get book information from user
+        System.out.print("Enter Book ID: ");
+        String bookId = scanner.nextLine();
+
+        System.out.print("Enter Due Date : ");
+        int dueDay = scanner.nextInt();
+
+        System.out.print("Enter Return Date : ");
+        int returnDay = scanner.nextInt();
+
+        // Calculate days overdue
+        int overdueDays = returnDay - dueDay;
+        
+        // Set fine rate 
+        int fine_rate = 0;  
+        if (overdueDays <= 0) {
+            overdueDays = 0; 
+            fine_rate = 0;
+        } else if (overdueDays <= 7) {
+            fine_rate = 20;   
+        } else if (overdueDays <= 14) {
+            fine_rate = 20;   
+        } else {
+            fine_rate = 50;   
+        }
+
+        // Calculate total fine amount
+        int totalFine = overdueDays * fine_rate;
+
+        // Display  results
+        System.out.println();
+        System.out.println(" Library Fine Details.");
+        System.out.println("Book ID: " + bookId);
+        System.out.println("Due Date: " + dueDay);
+        System.out.println("Return Date: " + returnDay);
+        System.out.println("Days Overdue: " + overdueDays);
+        System.out.println("Fine Rate: Ksh. " + fine_rate + " per day");
+        System.out.println("Total Fine Amount: Ksh. " + totalFine);
+
+        scanner.close();
+    }
+}
